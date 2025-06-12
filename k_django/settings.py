@@ -16,10 +16,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'your-fallback-secret-key')
 
 # Debug Mode (toggle via environment variable)
-DEBUG = os.getenv('DEBUG', 'True') == 'True'
+DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
 # Allowed Hosts (add production domain when deploying)
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost 127.0.0.1').split()
+# ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost 127.0.0.1').split()
+ALLOWED_HOSTS = ['*']
 
 # Installed Applications
 INSTALLED_APPS = [
@@ -74,17 +75,23 @@ TEMPLATES = [
 WSGI_APPLICATION = 'k_django.wsgi.application'
 
 # Database Configuration
+# Default: SQLite
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
-DATABASES['default'] = dj_database_url.config(
-    default=os.getenv("DATABASE_URL"),
+
+# Override with DATABASE_URL if available
+db_from_env = dj_database_url.config(
+    default=None,  # Don't override unless explicitly set
     conn_max_age=600,
     ssl_require=True
 )
+
+if db_from_env:
+    DATABASES['default'] = db_from_env
 
 
 # Password Validation
