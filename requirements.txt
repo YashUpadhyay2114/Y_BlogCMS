@@ -1,10 +1,15 @@
 asgiref==3.8.1
 better-profanity==0.7.0
 contourpy==1.3.2
+crispy-bootstrap5==2025.6
 cycler==0.12.1
 dj-database-url==3.0.0
 Django==5.1.7
+django-crispy-forms==2.4
+django-tinymce==4.1.0
+djangorestframework==3.16.0
 fonttools==4.57.0
+gunicorn==23.0.0
 joblib==1.4.2
 kiwisolver==1.4.8
 matplotlib==3.10.1
@@ -25,3 +30,4 @@ sqlparse==0.5.3
 threadpoolctl==3.6.0
 typing_extensions==4.14.0
 tzdata==2025.1
+whitenoise==6.9.0
