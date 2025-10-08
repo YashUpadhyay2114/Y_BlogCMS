@@ -8,6 +8,7 @@ Django==5.1.7
 django-crispy-forms==2.4
 django-tinymce==4.1.0
 djangorestframework==3.16.0
+dotenv==0.9.9
 fonttools==4.57.0
 gunicorn==23.0.0
 joblib==1.4.2
