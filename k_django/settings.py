@@ -77,20 +77,14 @@ WSGI_APPLICATION = 'k_django.wsgi.application'
 # Database Configuration
 # Default: SQLite
 DATABASES = {
-    # 'default': {
-    #     'ENGINE': 'django.db.backends.sqlite3',
-    #     'NAME': BASE_DIR / 'db.sqlite3',
-    # }
-    'default': dj_database_url.config(conn_max_age=600, ssl_require=True)
-
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
 }
 
-# Override with DATABASE_URL if available
-db_from_env = dj_database_url.config(
-    default=None,  # Don't override unless explicitly set
-    conn_max_age=600,
-    ssl_require=True
-)
+# Override with DATABASE_URL from environment, if available
+db_from_env = dj_database_url.config(conn_max_age=600, ssl_require=True)
 
 if db_from_env:
     DATABASES['default'] = db_from_env
